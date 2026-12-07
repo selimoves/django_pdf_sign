@@ -1,0 +1,27 @@
+name: Canary
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  latest-allowed:
+    name: fresh lock within constraints
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.13"
+
+      - run: uv lock --upgrade
+      - run: uv sync --all-extras
+      - run: uv run pytest -q -p randomly -n auto
+      - run: uv run pip-audit

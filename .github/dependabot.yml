@@ -4,6 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    ignore:
+      # 51 ломает импорт pyhanko.sign, разблокировка отслеживается в #19
+      - dependency-name: cryptography
+        versions: ["51.x"]
     groups:
       python-minor-patch:
         patterns: ["*"]

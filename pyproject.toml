@@ -46,6 +46,7 @@ dependencies = [
   "django>=5.2,<6.2",
   "pyhanko[opentype]>=0.38,<0.39",
   "asn1crypto>=1.5.1,<2",
+  # 51 объявляет DSA устаревшим, а pyhanko импортирует его на уровне модуля
   "cryptography>=48,<51",
   "gostcrypto>=1.2.5,<2",
 ]
